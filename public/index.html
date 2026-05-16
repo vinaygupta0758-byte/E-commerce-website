@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Shopping Website</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Cartly</span>
+      <strong>Online Store</strong>
+    </div>
+    <nav>
+      <a href="#catalog">Catalog</a>
+      <a href="#orders">Orders</a>
+      <a href="#adminPanel" id="adminNav" class="hidden">Admin</a>
+    </nav>
+    <div class="account">
+      <span id="accountLabel">Guest</span>
+      <button id="loginOpenButton" type="button">Login</button>
+      <button id="logoutButton" class="hidden" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Online Shopping</p>
+        <h1>Cartly Online Shopping</h1>
+        <p>Shop useful products, add them to your cart, place orders as a customer, and track every purchase from one simple store.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="primary-link">Shop Products</a>
+          <button id="quickCustomerButton" type="button">Customer Login</button>
+          <button id="quickAdminButton" type="button">Admin Login</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <section class="store-layout" id="catalog">
+      <div class="catalog-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Catalog</p>
+            <h2>Products</h2>
+          </div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search products">
+            <select id="categoryFilter">
+              <option>All</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+
+      <aside class="cart-panel">
+        <div class="section-head compact">
+          <div>
+            <p class="eyebrow">Checkout</p>
+            <h2>Cart</h2>
+          </div>
+          <span id="cartCount">0 items</span>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+        <form id="checkoutForm">
+          <label>Delivery Address
+            <textarea name="address" rows="3" placeholder="House no., street, city" required></textarea>
+          </label>
+          <button class="primary-button" type="submit">Place Order</button>
+        </form>
+        <p class="message" id="checkoutMessage"></p>
+      </aside>
+    </section>
+
+    <section class="orders-section" id="orders">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Tracking</p>
+          <h2>Orders</h2>
+        </div>
+        <button id="refreshOrdersButton" type="button">Refresh</button>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+
+    <section class="admin-panel hidden" id="adminPanel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Admin</p>
+          <h2>Product Management</h2>
+        </div>
+      </div>
+      <form id="productForm" class="product-form">
+        <input type="hidden" name="id">
+        <label>Name
+          <input name="name" placeholder="Product name" required>
+        </label>
+        <label>Category
+          <input name="category" placeholder="Category" required>
+        </label>
+        <label>Price
+          <input name="price" type="number" min="0" required>
+        </label>
+        <label>Stock
+          <input name="stock" type="number" min="0" required>
+        </label>
+        <label class="wide">Image URL
+          <input name="image" placeholder="https://..." required>
+        </label>
+        <label class="wide">Description
+          <textarea name="description" rows="3" required></textarea>
+        </label>
+        <label class="checkbox-row">
+          <input name="featured" type="checkbox"> Featured product
+        </label>
+        <div class="form-actions">
+          <button class="primary-button" type="submit" id="saveProductButton">Save Product</button>
+          <button type="button" id="cancelProductButton" class="hidden">Cancel</button>
+        </div>
+      </form>
+      <p class="message" id="productMessage"></p>
+    </section>
+  </main>
+
+  <dialog id="loginDialog">
+    <form id="loginForm" class="login-form">
+      <button class="close-button" id="loginCloseButton" type="button">×</button>
+      <p class="eyebrow">Login</p>
+      <h2>Access Store</h2>
+      <label>Email
+        <input name="email" type="email" value="user@store.com" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" value="user123" required>
+      </label>
+      <div class="demo-switcher">
+        <button id="customerDemoButton" type="button">Customer Demo</button>
+        <button id="adminDemoButton" type="button">Admin Demo</button>
+      </div>
+      <button class="primary-button" type="submit">Login</button>
+      <p class="hint">Admin: admin@store.com / admin123<br>User: user@store.com / user123</p>
+      <p class="message" id="loginMessage"></p>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
